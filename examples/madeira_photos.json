@@ -1,0 +1,19 @@
+{
+  "_note": "רילס מתמונות: 4 תמונות, זום עדין, כיתוב לכל תמונה, כרטיס סיום. קניונינג ושייט לווייתנים הם תוספות בתשלום בטיול, ולכן מסומנים ב-+.",
+  "out": "../out/madeira_photos.mp4",
+  "clips": [
+    {"type": "photo", "src": "media/madeira/p0.jpg", "dur": 1.8, "zoom": "in", "focus_y": 0.5},
+    {"type": "photo", "src": "media/madeira/p1.jpg", "dur": 1.6, "zoom": "out", "focus_y": 0.5},
+    {"type": "photo", "src": "media/madeira/p3.jpg", "dur": 1.6, "zoom": "in", "focus_y": 0.5},
+    {"type": "photo", "src": "media/madeira/p4.jpg", "dur": 3.0, "zoom": "out", "focus_y": 0.5}
+  ],
+  "overlays": [
+    {"kind": "headline", "lines": [{"text": "מדיירה בדצמבר:", "accent": true}], "start": 0.1, "end": 1.7, "y": 230, "anim": "slide"},
+    {"kind": "label", "text": "הייקינג מעל העננים", "start": 0.4, "end": 1.7, "y": 1180, "anim": "slide"},
+    {"kind": "label", "text": "+ קניונינג למי שרוצה", "start": 1.9, "end": 3.3, "y": 1180, "anim": "slide"},
+    {"kind": "label", "text": "+ שייט לווייתנים", "start": 3.5, "end": 4.9, "y": 1180, "anim": "slide"},
+    {"kind": "label", "text": "ושקיעה כזאת", "accent": true, "start": 5.1, "end": 6.3, "y": 1180, "anim": "slide"},
+    {"kind": "emoji", "char": "😍", "size": 200, "start": 5.3, "end": 6.3, "x": 120, "y": 1020, "anim": "drop"},
+    {"kind": "endcard", "title": "מדיירה", "subtitle": "טיול הייקינג | שירות מלא", "start": 6.4, "y": 250, "anim": "rise"}
+  ]
+}

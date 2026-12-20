@@ -1,0 +1,4 @@
+out/
+examples/media/
+__pycache__/
+*.pyc

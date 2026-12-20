@@ -1,0 +1,1 @@
+Pillow>=10.0   # must be built with raqm (python3 -c "from PIL import features; print(features.check('raqm'))")

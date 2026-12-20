@@ -1,0 +1,21 @@
+{
+  "_note": "רילס מווידאו בפורמט POV ורשימת משימות. משחזר את רילס איטליה שפורסם בדצמבר 2026. משתמשים רק בקבצי 'בלי טקסט' מ-Drive.",
+  "out": "../out/italy_todo.mp4",
+  "clips": [
+    {"type": "video", "src": "media/italy/src.mp4", "start": 0, "end": 2},
+    {"type": "video", "src": "media/italy/src.mp4", "start": 8, "end": 10},
+    {"type": "video", "src": "media/italy/src.mp4", "start": 11.2, "end": 13.2},
+    {"type": "video", "src": "media/italy/src.mp4", "start": 23.6, "end": 26.0, "zoom": 0.12, "focus_y": 0.29},
+    {"type": "video", "src": "media/italy/src.mp4", "start": 27.2, "end": 31.2}
+  ],
+  "overlays": [
+    {"kind": "headline", "lines": [{"text": "POV:", "accent": true, "size": 96}, {"text": "רשימת המשימות"}, {"text": "שלי לחודש הבא"}], "start": 0.2, "end": 5.9, "y": 200, "anim": "slide"},
+    {"kind": "card", "text": "לחדש דרכון", "start": 0.8, "end": 8.1, "y": 880, "anim": "slide"},
+    {"kind": "card", "text": "לקנות קסדה", "start": 2.2, "end": 8.1, "y": 1015, "anim": "slide"},
+    {"kind": "card", "text": "להודיע לבוס", "start": 3.6, "end": 8.1, "y": 1150, "anim": "slide"},
+    {"kind": "card", "text": "שבוע אופניים בדולומיטים", "highlight": true, "start": 6.0, "end": 8.1, "y": 1290, "anim": "drop"},
+    {"kind": "emoji", "char": "🤩", "start": 6.25, "end": 8.1, "x": 10, "y": 1180, "anim": "drop"},
+    {"kind": "endcard", "title": "איטליה", "subtitle": "גארדה | פיימה | לוויניו | פאגנלה", "start": 8.7, "y": 250, "anim": "rise"}
+  ],
+  "audio": {"from_video": 0}
+}
