@@ -101,16 +101,30 @@ def logo(variant="white", width=170):
     return L.resize((width, round(L.height * width / L.width)), Image.LANCZOS)
 
 
+TALL = False  # 9:16 variant (stories / reels)
+
+
+def dy():
+    return (H - 1350) // 2
+
+
+def rx():
+    return W - (170 if TALL else 64)
+
+
 def counter(d, i, n):
+    if TALL:
+        return
     draw(d, (60, 60), f"{i:02d} / {n:02d}", SANS(26, 500), (255, 255, 255, 220), anchor="la")
 
 
 def caption(d, title, sub):
-    x = W - 64
-    d.line([(x - 70, H - 230), (x, H - 230)], fill=ORANGE, width=4)
-    draw(d, (x, H - 205), title, SERIF(64, 700), WHITE)
+    x = rx()
+    base = 1542 if TALL else H
+    d.line([(x - 70, base - 230), (x, base - 230)], fill=ORANGE, width=4)
+    draw(d, (x, base - 205), title, SERIF(64, 700), WHITE)
     if sub:
-        draw(d, (x, H - 112), sub, SANS(32, 400), (255, 255, 255, 230))
+        draw(d, (x, base - 112), sub, SANS(32, 400), (255, 255, 255, 230))
 
 
 def slide_cover(s, base, i, n, behind=True):
@@ -120,16 +134,16 @@ def slide_cover(s, base, i, n, behind=True):
     layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(layer)
     big = DISPLAY(s.get("size", 430))
-    draw(d, (s.get("x", W / 2), s.get("y", 260)), s["word"], big, (255, 255, 255, 245), anchor="ma")
+    draw(d, (s.get("x", W / 2), s.get("y", 260) + dy()), s["word"], big, (255, 255, 255, 245), anchor="ma")
     img = Image.alpha_composite(img, layer)
     if mask is not None:  # paste subject back over the word
         img.paste(grade(cover_crop(Image.open(base / s["src"]), s.get("focus", (0.5, 0.5)), s.get("zoom", 1.0))), (0, 0), mask)
     d = ImageDraw.Draw(img)
     if s.get("kicker"):
-        draw(d, (W / 2, s.get("kicker_y", 200)), s["kicker"], SERIF(40, 500), WHITE, anchor="ms")
+        draw(d, (W / 2, s.get("kicker_y", 200) + dy()), s["kicker"], SERIF(40, 500), WHITE, anchor="ms")
     if s.get("line"):
-        draw(d, (W / 2, H - 150), s["line"], SANS(34, 500), WHITE, anchor="ms")
-    if s.get("swipe"):
+        draw(d, (W / 2, (1400 if TALL else H - 150)), s["line"], SANS(34, 500), WHITE, anchor="ms")
+    if s.get("swipe") and not TALL:
         draw(d, (W - 64, H - 70), "החליקו", SANS(28, 600), (255, 255, 255, 230), anchor="rs")
         tw = text_size("החליקו", SANS(28, 600))[0]
         ax = W - 64 - tw - 16
@@ -138,7 +152,7 @@ def slide_cover(s, base, i, n, behind=True):
         d.line([(ax - 46, H - 80), (ax - 34, H - 70)], fill=(255, 255, 255, 230), width=3)
     if s.get("logo", True):
         L = logo("white", 150)
-        img.alpha_composite(L, (W - 64 - L.width, 54))
+        img.alpha_composite(L, (rx() - L.width, 230 if TALL else 54))
     counter(d, i, n)
     return img
 
@@ -158,8 +172,9 @@ def slide_end(s, base, i, n):
     img = Image.alpha_composite(img, Image.new("RGBA", (W, H), (15, 12, 10, 165)))
     d = ImageDraw.Draw(img)
     L = logo("white", 330)
-    img.alpha_composite(L, ((W - L.width) // 2, 230))
-    y = 230 + L.height + 90
+    top = 230 + dy()
+    img.alpha_composite(L, ((W - L.width) // 2, top))
+    y = top + L.height + 90
     draw(d, (W / 2, y), s["title"], DISPLAY(190), ORANGE, anchor="ma")
     y += 210
     for ln in s.get("lines", []):
@@ -176,25 +191,58 @@ def slide_end(s, base, i, n):
 KINDS = {"cover": slide_cover, "photo": slide_photo, "end": slide_end}
 
 
+def set_format(tall):
+    global W, H, TALL
+    TALL = tall
+    W, H = (1080, 1920) if tall else (1080, 1350)
+
+
 def render(spec_path):
+    """Renders the whole package: carousel 4:5, tall 9:16 frames, story picks and a reel."""
     spec_file = Path(spec_path).resolve()
     base = spec_file.parent
     spec = json.loads(spec_file.read_text(encoding="utf-8"))
-    out = (base / spec["out"]).resolve()
+    root = (base / spec["out"]).resolve()
+    set_format(False)
+    render_set(spec, base, root / "carousel")
+    set_format(True)
+    tall = render_set(spec, base, root / "tall")
+    set_format(False)
+    story_dir = root / "stories"
+    story_dir.mkdir(parents=True, exist_ok=True)
+    for k, idx in enumerate(spec.get("stories", [1, 2, len(spec["slides"])]), start=1):
+        Image.open(tall[idx - 1]).save(story_dir / f"story_{k}.jpg", quality=92)
+    durs = spec.get("reel_durations")
+    if durs is None:
+        durs = [2.0, 1.6] + [1.0] * (len(tall) - 3) + [2.6]
+    reel = {"out": str(root / "reel.mp4"),
+            "clips": [{"type": "photo", "src": str(p), "dur": d, "zoom": "in" if k % 2 == 0 else "out",
+                       "amount": 0.06} for k, (p, d) in enumerate(zip(tall, durs))],
+            "overlays": []}
+    (root / "reel.json").write_text(json.dumps(reel, ensure_ascii=False, indent=2), encoding="utf-8")
+    sys.path.insert(0, str(Path(__file__).parent))
+    import render_reel
+    render_reel.render(str(root / "reel.json"))
+    print("package:", root)
+
+
+def render_set(spec, base, out):
     out.mkdir(parents=True, exist_ok=True)
     n = len(spec["slides"])
     paths = []
     for i, s in enumerate(spec["slides"], start=1):
+        s = {**s, **s.get("tall", {})} if TALL else s
         img = KINDS[s["kind"]](s, base, i, n).convert("RGB")
         p = out / f"{i:02d}.jpg"
         img.save(p, quality=92)
         paths.append(p)
-    sheet = Image.new("RGB", (5 * 216, 2 * 270), "white")
+    tw, th = 216, round(216 * H / W)
+    sheet = Image.new("RGB", (5 * tw, 2 * th), "white")
     for k, p in enumerate(paths):
-        t = Image.open(p).resize((216, 270))
-        sheet.paste(t, ((k % 5) * 216, (k // 5) * 270))
+        t = Image.open(p).resize((tw, th))
+        sheet.paste(t, ((k % 5) * tw, (k // 5) * th))
     sheet.save(out / "sheet.jpg", quality=90)
-    print("done:", out)
+    return paths
 
 
 if __name__ == "__main__":
