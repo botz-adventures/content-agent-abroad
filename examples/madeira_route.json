@@ -67,9 +67,9 @@
     },
     {
       "kind": "day",
-      "src": "media/madeira_src/hikers_clouds.jpg",
+      "src": "media/madeira_src/sunset.jpg",
       "focus": [
-        0.7,
+        0.6,
         0.5
       ],
       "geo": "geo_madeira.json",
@@ -341,11 +341,6 @@
     },
     {
       "kind": "end",
-      "src": "media/madeira_src/sunset.jpg",
-      "focus": [
-        0.6,
-        0.5
-      ],
       "title": "מדיירה",
       "lines": [
         "טיול הייקינג · הדרכה ישראלית",

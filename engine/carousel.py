@@ -65,6 +65,50 @@ def cover_crop(img, focus=(0.5, 0.5), zoom=1.0):
     return img.crop((x, y, x + W, y + H))
 
 
+_MASKS = {}
+
+
+def people_mask(path):
+    """Subject mask of the full photo (cached), downscaled for speed."""
+    key = str(path)
+    if key not in _MASKS:
+        im = Image.open(path).convert("RGB")
+        im.thumbnail((900, 900))
+        _MASKS[key] = subject_mask(im)
+    return _MASKS[key]
+
+
+def smart_crop(path, focus=(0.5, 0.5), zoom=1.0):
+    """Like cover_crop, but slides the window so no person is cut at the left/right edge."""
+    img = Image.open(path)
+    s_ = max(W / img.width, H / img.height) * zoom
+    big_w, big_h = round(img.width * s_), round(img.height * s_)
+    m = np.asarray(people_mask(path).resize((big_w, big_h))) > 100
+    cols = m.sum(axis=0).astype(float)
+    best, best_cost = None, None
+    want = round((big_w - W) * focus[0])
+    for x in range(0, big_w - W + 1, 8):
+        cut = cols[x] + cols[min(x + W - 1, big_w - 1)]
+        cost = cut * 50 + abs(x - want)
+        if best_cost is None or cost < best_cost:
+            best, best_cost = x, cost
+    y = round((big_h - H) * focus[1])
+    out = img.resize((big_w, big_h), Image.LANCZOS).crop((best, y, best + W, y + H))
+    mk = Image.fromarray((m * 255).astype(np.uint8)).crop((best, y, best + W, y + H))
+    return out, mk
+
+
+def scrim(img, box, strength=170):
+    """Soft dark patch behind a text block so it reads on any photo."""
+    x0, y0, x1, y1 = box
+    a = Image.new("L", (W, H), 0)
+    ImageDraw.Draw(a).rectangle([x0, y0, x1, y1], fill=strength)
+    a = a.filter(ImageFilter.GaussianBlur(70))
+    over = Image.new("RGBA", (W, H), (8, 8, 8, 0))
+    over.putalpha(a)
+    return Image.alpha_composite(img, over)
+
+
 def grade(img):
     a = np.asarray(img.convert("RGB")).astype(np.float32)
     a[..., 0] *= 1.04
@@ -97,7 +141,8 @@ def subject_mask(img):
 
 
 def logo(variant="white", width=170):
-    L = Image.open(ROOT / "brand" / f"logo_{variant}.png").convert("RGBA")
+    name = f"logo_{variant}_mark" if variant == "white" and width < 260 else f"logo_{variant}"
+    L = Image.open(ROOT / "brand" / f"{name}.png").convert("RGBA")
     return L.resize((width, round(L.height * width / L.width)), Image.LANCZOS)
 
 
@@ -167,9 +212,12 @@ def slide_photo(s, base, i, n):
 
 
 def slide_end(s, base, i, n):
-    img = grade(cover_crop(Image.open(base / s["src"]), s.get("focus", (0.5, 0.5))))
-    img = img.filter(ImageFilter.GaussianBlur(3))
-    img = Image.alpha_composite(img, Image.new("RGBA", (W, H), (15, 12, 10, 165)))
+    if s.get("src"):
+        img = grade(cover_crop(Image.open(base / s["src"]), s.get("focus", (0.5, 0.5))))
+        img = img.filter(ImageFilter.GaussianBlur(3))
+        img = Image.alpha_composite(img, Image.new("RGBA", (W, H), (15, 12, 10, 165)))
+    else:
+        img = grade(Image.new("RGB", (W, H), tuple(s.get("bg", (28, 36, 32)))))
     d = ImageDraw.Draw(img)
     L = logo("white", 330)
     top = 230 + dy()
@@ -246,6 +294,8 @@ def draw_map(img, geo, box, pins, active=None, line=(255, 255, 255, 235), width=
             f = SANS(int(r * 0.9), 600)
             pos = {"l": ((x - r - 12, y), "rm"), "r": ((x + r + 12, y), "lm"),
                    "t": ((x, y - r - 10), "md"), "b": ((x, y + r + 10), "ma")}[side]
+            b = d.textbbox(pos[0], p["label"], font=f, anchor=pos[1], direction=direction(p["label"]))
+            d.rounded_rectangle([b[0] - 12, b[1] - 8, b[2] + 12, b[3] + 8], radius=12, fill=(20, 22, 20, 235))
             draw(d, pos[0], p["label"], f, WHITE, anchor=pos[1])
     return img
 
@@ -263,9 +313,7 @@ def stat_row(d, stats, y, right):
 
 
 def slide_map(s, base, i, n):
-    img = grade(cover_crop(Image.open(base / s["src"]), s.get("focus", (0.5, 0.5))))
-    img = img.filter(ImageFilter.GaussianBlur(6))
-    img = Image.alpha_composite(img, Image.new("RGBA", (W, H), (12, 16, 14, 175)))
+    img = grade(Image.new("RGB", (W, H), tuple(s.get("bg", (28, 36, 32)))))
     top = 150 + dy()
     d = ImageDraw.Draw(img)
     draw(d, (rx(), top), s["kicker"], SERIF(40, 500), WHITE, anchor="ra")
@@ -281,26 +329,43 @@ def slide_map(s, base, i, n):
 
 
 def slide_day(s, base, i, n):
-    img = grade(cover_crop(Image.open(base / s["src"]), s.get("focus", (0.5, 0.5)), s.get("zoom", 1.0)))
-    img = shade(img, 0.0, 0.85)
+    photo, mk = smart_crop(base / s["src"], s.get("focus", (0.5, 0.5)), s.get("zoom", 1.0))
+    img = grade(photo)
+    img = shade(img, 0.0, 0.6)
+    base_y = 1542 if TALL else H
+    m = np.asarray(mk) > 100
+    band = m[base_y - 600:base_y - 120]
+    right_busy, left_busy = band[:, W // 2:].sum(), band[:, :W // 2].sum()
+    left_side = s.get("side") == "left" or (s.get("side") is None and right_busy > left_busy * 1.6)
+    img = scrim(img, (0, base_y - 620, W, base_y - 80) if True else None, 150)
     d = ImageDraw.Draw(img)
     # mini map inset, top-left
     mx, my = 50, 50 + (180 if TALL else 0)
-    inset = Image.new("RGBA", (300, 190), (0, 0, 0, 0))
-    ImageDraw.Draw(inset).rounded_rectangle([0, 0, 299, 189], radius=18, fill=(10, 10, 10, 120))
-    draw_map(inset, s["geo"], (18, 18, 282, 172), s["pins"], active=s["active"], width=2, labels=False, route=False)
+    inset = Image.new("RGBA", (380, 240), (0, 0, 0, 0))
+    ImageDraw.Draw(inset).rounded_rectangle([0, 0, 379, 239], radius=22, fill=(22, 20, 18, 225))
+    only = [p for p in s["pins"] if p.get("id") == s["active"]]
+    draw_map(inset, s["geo"], (24, 24, 356, 216), only, active=s["active"], width=3, labels=False, route=False)
     img.alpha_composite(inset, (mx, my))
     d = ImageDraw.Draw(img)
-    base_y = 1542 if TALL else H
-    x = rx()
     chip = s["chip"]
     cw = text_size(chip, SANS(30, 700))[0] + 40
-    d.rounded_rectangle([x - cw, base_y - 560, x, base_y - 510], radius=25, fill=ORANGE)
-    draw(d, (x - cw / 2, base_y - 535), chip, SANS(30, 700), WHITE, anchor="mm")
-    draw(d, (x, base_y - 480), s["title"], SERIF(66, 700), WHITE)
+    if left_side:
+        x, anc = (64 if not TALL else 90), "la"
+        d.rounded_rectangle([x, base_y - 560, x + cw, base_y - 510], radius=25, fill=ORANGE)
+        draw(d, (x + cw / 2, base_y - 535), chip, SANS(30, 700), WHITE, anchor="mm")
+    else:
+        x, anc = rx(), "ra"
+        d.rounded_rectangle([x - cw, base_y - 560, x, base_y - 510], radius=25, fill=ORANGE)
+        draw(d, (x - cw / 2, base_y - 535), chip, SANS(30, 700), WHITE, anchor="mm")
+    draw(d, (x, base_y - 480), s["title"], SERIF(66, 700), WHITE, anchor=anc)
     if s.get("sub"):
-        draw(d, (x, base_y - 395), s["sub"], SANS(32, 400), (255, 255, 255, 230))
-    stat_row(d, s.get("stats", []), base_y - 330, x)
+        draw(d, (x, base_y - 395), s["sub"], SANS(32, 400), (255, 255, 255, 235), anchor=anc)
+    if s.get("stats"):
+        if left_side:
+            tot = sum(max(text_size(b, DISPLAY(130))[0], text_size(sm, SANS(28, 500))[0]) + 70 for b, sm in s["stats"]) - 70
+            stat_row(d, s["stats"], base_y - 330, x + tot)
+        else:
+            stat_row(d, s["stats"], base_y - 330, x)
     if not TALL:
         draw(d, (W - 60, 60), f"{i:02d} / {n:02d}", SANS(26, 500), (255, 255, 255, 220), anchor="ra")
     return img
