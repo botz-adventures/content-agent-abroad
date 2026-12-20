@@ -48,13 +48,19 @@
     },
     {
       "kind": "photo",
-      "src": "media/madeira_src/cliff_path_group.jpg",
+      "src": "media/madeira_src/cliff_path_noface.jpg",
       "focus": [
         0.45,
         0.5
       ],
       "title": "על שפת המצוק",
-      "sub": "האוקיינוס האטלנטי מתחת לרגליים"
+      "sub": "האוקיינוס האטלנטי מתחת לרגליים",
+      "tall": {
+        "focus": [
+          1.0,
+          0.5
+        ]
+      }
     },
     {
       "kind": "photo",

@@ -277,7 +277,7 @@
     },
     {
       "kind": "day",
-      "src": "media/madeira_src/cliff_path_group.jpg",
+      "src": "media/madeira_src/cliff_path_noface.jpg",
       "focus": [
         0.45,
         0.5
@@ -337,7 +337,13 @@
       "chip": "יום 7",
       "title": "ורדה דו לראנו",
       "sub": "שביל המצוקים החופי",
-      "stats": []
+      "stats": [],
+      "tall": {
+        "focus": [
+          1.0,
+          0.5
+        ]
+      }
     },
     {
       "kind": "end",
