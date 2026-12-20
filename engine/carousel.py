@@ -65,6 +65,28 @@ def cover_crop(img, focus=(0.5, 0.5), zoom=1.0):
     return img.crop((x, y, x + W, y + H))
 
 
+def topo(img, seed=3, levels=22, alpha=34):
+    """Thin topographic contour lines over a flat background (drawn at 2x, then downscaled for smooth lines)."""
+    from skimage.measure import find_contours
+    rng = np.random.default_rng(seed)
+    f = np.zeros((H // 4, W // 4))
+    for _ in range(9):  # a few soft "hills"
+        cy, cx = rng.uniform(0, f.shape[0]), rng.uniform(0, f.shape[1])
+        r = rng.uniform(40, 140)
+        yy, xx = np.mgrid[0:f.shape[0], 0:f.shape[1]]
+        f += rng.uniform(0.5, 1.0) * np.exp(-((yy - cy) ** 2 + (xx - cx) ** 2) / (2 * r * r))
+    f = np.asarray(Image.fromarray(f.astype(np.float32)).resize((W * 2, H * 2), Image.BICUBIC))
+    layer = Image.new("L", (W * 2, H * 2), 0)
+    d = ImageDraw.Draw(layer)
+    for lv in np.linspace(f.min(), f.max(), levels + 2)[1:-1]:
+        for c in find_contours(f, lv):
+            d.line([(p[1], p[0]) for p in c[::2]], fill=255, width=3)
+    layer = layer.resize((W, H), Image.LANCZOS).point(lambda v: v * alpha // 255)
+    over = Image.new("RGBA", (W, H), (255, 255, 255, 0))
+    over.putalpha(layer)
+    return Image.alpha_composite(img, over)
+
+
 _MASKS = {}
 
 
@@ -218,6 +240,8 @@ def slide_end(s, base, i, n):
         img = Image.alpha_composite(img, Image.new("RGBA", (W, H), (15, 12, 10, 165)))
     else:
         img = grade(Image.new("RGB", (W, H), tuple(s.get("bg", (28, 36, 32)))), grain=0)
+        if s.get("topo", True):
+            img = topo(img, seed=s.get("seed", 7))
     d = ImageDraw.Draw(img)
     L = logo("white", 330)
     top = 230 + dy()
@@ -314,6 +338,8 @@ def stat_row(d, stats, y, right):
 
 def slide_map(s, base, i, n):
     img = grade(Image.new("RGB", (W, H), tuple(s.get("bg", (28, 36, 32)))), grain=0)
+    if s.get("topo", True):
+        img = topo(img, seed=s.get("seed", 3))
     top = 150 + dy()
     d = ImageDraw.Draw(img)
     draw(d, (rx(), top), s["kicker"], SERIF(40, 500), WHITE, anchor="ra")
