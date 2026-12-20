@@ -191,6 +191,124 @@ def slide_end(s, base, i, n):
 KINDS = {"cover": slide_cover, "photo": slide_photo, "end": slide_end}
 
 
+# ---------- maps -------------------------------------------------------------
+import math
+
+
+def _smooth(pts, it=3):
+    for _ in range(it):
+        out = []
+        for a, b in zip(pts, pts[1:] + pts[:1]):
+            out += [(0.75 * a[0] + 0.25 * b[0], 0.75 * a[1] + 0.25 * b[1]),
+                    (0.25 * a[0] + 0.75 * b[0], 0.25 * a[1] + 0.75 * b[1])]
+        pts = out
+    return pts
+
+
+def _projector(ring, box):
+    lat0 = sum(c[1] for c in ring) / len(ring)
+    k = math.cos(math.radians(lat0))
+    xs = [c[0] * k for c in ring]; ys = [-c[1] for c in ring]
+    x0, y0, x1, y1 = box
+    sc = min((x1 - x0) / (max(xs) - min(xs)), (y1 - y0) / (max(ys) - min(ys)))
+    ox = x0 + ((x1 - x0) - (max(xs) - min(xs)) * sc) / 2
+    oy = y0 + ((y1 - y0) - (max(ys) - min(ys)) * sc) / 2
+    return lambda lon, lat: (ox + (lon * k - min(xs)) * sc, oy + (-lat - min(ys)) * sc)
+
+
+def draw_map(img, geo, box, pins, active=None, line=(255, 255, 255, 235), width=4, labels=True, route=True):
+    """Island outline + numbered day pins (+ dashed line through them in day order)."""
+    ring = json.loads((ROOT / "brand" / geo).read_text())[0]
+    P = _projector(ring, box)
+    d = ImageDraw.Draw(img)
+    pts = _smooth([P(*c) for c in ring])
+    d.line(pts + pts[:1], fill=line, width=width, joint="curve")
+    xy = [P(p["lon"], p["lat"]) for p in pins]
+    if route:
+        for (ax, ay), (bx, by) in zip(xy, xy[1:]):
+            n = int(math.hypot(bx - ax, by - ay) // 14)
+            for t in range(0, n, 2):
+                f0, f1 = t / n, (t + 1) / n
+                d.line([(ax + (bx - ax) * f0, ay + (by - ay) * f0), (ax + (bx - ax) * f1, ay + (by - ay) * f1)],
+                       fill=(255, 255, 255, 170), width=max(2, width - 1))
+    r = 12 + width * 4
+    for p, (x, y) in zip(pins, xy):
+        on = active is None or p.get("id") == active
+        fill = ORANGE if on else (255, 255, 255, 120)
+        if p.get("base"):
+            d.rounded_rectangle([x - r * 0.6, y - r * 0.6, x + r * 0.6, y + r * 0.6], radius=4, fill=(255, 255, 255, 235))
+        else:
+            d.ellipse([x - r, y - r, x + r, y + r], fill=fill, outline=(255, 255, 255, 255), width=3)
+            if p.get("num"):
+                d.text((x, y + 1), str(p["num"]), font=SANS(int(r * 1.1), 800), fill=WHITE, anchor="mm")
+        if labels and p.get("label") and on:
+            side = p.get("side", "l")
+            f = SANS(int(r * 0.9), 600)
+            pos = {"l": ((x - r - 12, y), "rm"), "r": ((x + r + 12, y), "lm"),
+                   "t": ((x, y - r - 10), "md"), "b": ((x, y + r + 10), "ma")}[side]
+            draw(d, pos[0], p["label"], f, WHITE, anchor=pos[1])
+    return img
+
+
+def stat_row(d, stats, y, right):
+    """Big numbers with small labels, laid out right to left."""
+    x = right
+    for st in stats:
+        big, small = st
+        f = DISPLAY(130)
+        w = text_size(big, f)[0]
+        draw(d, (x, y), big, f, WHITE, anchor="ra")
+        draw(d, (x, y + 150), small, SANS(28, 500), (255, 255, 255, 220), anchor="ra")
+        x -= max(w, text_size(small, SANS(28, 500))[0]) + 70
+
+
+def slide_map(s, base, i, n):
+    img = grade(cover_crop(Image.open(base / s["src"]), s.get("focus", (0.5, 0.5))))
+    img = img.filter(ImageFilter.GaussianBlur(6))
+    img = Image.alpha_composite(img, Image.new("RGBA", (W, H), (12, 16, 14, 175)))
+    top = 150 + dy()
+    d = ImageDraw.Draw(img)
+    draw(d, (rx(), top), s["kicker"], SERIF(40, 500), WHITE, anchor="ra")
+    draw(d, (rx(), top + 60), s["word"], DISPLAY(260), WHITE, anchor="ra")
+    draw_map(img, s["geo"], (110, top + 400, W - 110, top + 1000), s["pins"], width=5, route=s.get("route", False))
+    d = ImageDraw.Draw(img)
+    if s.get("line"):
+        draw(d, (W / 2, top + 1060), s["line"], SANS(32, 500), (255, 255, 255, 230), anchor="ma")
+    L = logo("white", 150)
+    img.alpha_composite(L, (64 if not TALL else 120, 54 + (176 if TALL else 0)))
+    counter(d, i, n) if TALL else None
+    return img
+
+
+def slide_day(s, base, i, n):
+    img = grade(cover_crop(Image.open(base / s["src"]), s.get("focus", (0.5, 0.5)), s.get("zoom", 1.0)))
+    img = shade(img, 0.0, 0.85)
+    d = ImageDraw.Draw(img)
+    # mini map inset, top-left
+    mx, my = 50, 50 + (180 if TALL else 0)
+    inset = Image.new("RGBA", (300, 190), (0, 0, 0, 0))
+    ImageDraw.Draw(inset).rounded_rectangle([0, 0, 299, 189], radius=18, fill=(10, 10, 10, 120))
+    draw_map(inset, s["geo"], (18, 18, 282, 172), s["pins"], active=s["active"], width=2, labels=False, route=False)
+    img.alpha_composite(inset, (mx, my))
+    d = ImageDraw.Draw(img)
+    base_y = 1542 if TALL else H
+    x = rx()
+    chip = s["chip"]
+    cw = text_size(chip, SANS(30, 700))[0] + 40
+    d.rounded_rectangle([x - cw, base_y - 560, x, base_y - 510], radius=25, fill=ORANGE)
+    draw(d, (x - cw / 2, base_y - 535), chip, SANS(30, 700), WHITE, anchor="mm")
+    draw(d, (x, base_y - 480), s["title"], SERIF(66, 700), WHITE)
+    if s.get("sub"):
+        draw(d, (x, base_y - 395), s["sub"], SANS(32, 400), (255, 255, 255, 230))
+    stat_row(d, s.get("stats", []), base_y - 330, x)
+    if not TALL:
+        draw(d, (W - 60, 60), f"{i:02d} / {n:02d}", SANS(26, 500), (255, 255, 255, 220), anchor="ra")
+    return img
+
+
+KINDS.update({"map": slide_map, "day": slide_day})
+
+
 def reading_time(sl):
     """Seconds a slide stays on screen: time to see the photo plus time to read its words."""
     words = " ".join(str(sl.get(k, "")) for k in ("word", "kicker", "line", "title", "sub")) + " ".join(sl.get("lines", []))
