@@ -1,0 +1,119 @@
+{
+  "_note": "קרוסלת 10 שקופיות בסגנון מגזין. בשתי הראשונות הטקסט משתלב מאחורי המטייל. שקופיות 3–4 הן תמונות אמיתיות מקבוצת בוץ בדצמבר 2026.",
+  "out": "../out/madeira_carousel",
+  "slides": [
+    {
+      "kind": "cover",
+      "src": "media/madeira_src/peak.jpg",
+      "focus": [
+        0.5,
+        0.35
+      ],
+      "word": "מדיירה",
+      "size": 470,
+      "y": 330,
+      "kicker": "8 ימים של הייקינג מעל העננים",
+      "kicker_y": 300,
+      "swipe": true
+    },
+    {
+      "kind": "cover",
+      "src": "media/madeira_src/hikers_clouds.jpg",
+      "focus": [
+        0.72,
+        0.5
+      ],
+      "word": "1,862",
+      "size": 330,
+      "y": 150,
+      "line": "מטר מעל הים. פיקו רואיבו, הנקודה הגבוהה באי",
+      "logo": false,
+      "x": 490,
+      "shade": 0.7
+    },
+    {
+      "kind": "photo",
+      "src": "media/madeira_src/levada_group.jpg",
+      "focus": [
+        0.62,
+        0.5
+      ],
+      "title": "לאורך הלבאדות",
+      "sub": "תעלות מים עתיקות שהפכו לשבילי הליכה"
+    },
+    {
+      "kind": "photo",
+      "src": "media/madeira_src/cliff_path_group.jpg",
+      "focus": [
+        0.45,
+        0.5
+      ],
+      "title": "על שפת המצוק",
+      "sub": "האוקיינוס האטלנטי מתחת לרגליים"
+    },
+    {
+      "kind": "photo",
+      "src": "media/madeira_src/caldeirao.jpg",
+      "focus": [
+        0.42,
+        0.5
+      ],
+      "title": "קלדראו ורדה",
+      "sub": "מפל בלב יער הלאוריסילבה העתיק"
+    },
+    {
+      "kind": "photo",
+      "src": "media/madeira_src/serrado.jpg",
+      "focus": [
+        0.3,
+        0.5
+      ],
+      "title": "עמק הנזירות",
+      "sub": "+ סיור ג׳יפים ביום החופשי"
+    },
+    {
+      "kind": "photo",
+      "src": "media/madeira_src/balcoes.jpg",
+      "focus": [
+        0.75,
+        0.5
+      ],
+      "title": "תצפית בכל עיקול",
+      "sub": ""
+    },
+    {
+      "kind": "photo",
+      "src": "media/madeira_src/plateau.jpg",
+      "focus": [
+        0.62,
+        0.5
+      ],
+      "title": "בין הפסגות",
+      "sub": "רמות ירוקות מעל הים"
+    },
+    {
+      "kind": "photo",
+      "src": "media/madeira_src/sunset.jpg",
+      "focus": [
+        0.6,
+        0.5
+      ],
+      "title": "ושקיעות כאלה",
+      "sub": ""
+    },
+    {
+      "kind": "end",
+      "src": "media/madeira_src/sunset.jpg",
+      "focus": [
+        0.6,
+        0.5
+      ],
+      "title": "מדיירה",
+      "lines": [
+        "טיול הייקינג · הדרכה ישראלית",
+        "יציאות באפריל ובנובמבר 2027"
+      ],
+      "cta": "כל הפרטים בקישור בתגובה הראשונה"
+    }
+  ]
+}
