@@ -2,9 +2,21 @@
   "name": "בוץ הרפתקאות",
   "site": "botz-adventures.co.il",
   "colors": {
-    "accent": [232, 119, 34],
-    "dark": [35, 31, 32],
-    "white": [255, 255, 255]
+    "accent": [
+      232,
+      119,
+      34
+    ],
+    "dark": [
+      35,
+      31,
+      32
+    ],
+    "white": [
+      255,
+      255,
+      255
+    ]
   },
   "fonts": {
     "main": "brand/fonts/Heebo.ttf",
@@ -15,7 +27,12 @@
     "width": 1080,
     "height": 1920,
     "fps": 30,
-    "safe_zone": {"top": 200, "bottom": 1450, "right_margin": 170, "left_margin": 60}
+    "safe_zone": {
+      "top": 200,
+      "bottom": 1450,
+      "right_margin": 170,
+      "left_margin": 60
+    }
   },
   "accounts": {
     "facebook_page_id": "1038195519623813",
@@ -25,5 +42,11 @@
   "make": {
     "publish_reel_scenario": 10271230,
     "first_comment_scenario": 10294038
+  },
+  "status_sheet": {
+    "spreadsheet_id": "1q8PxVP9wQ8AMOwvuZKKBzIca8QNWFtxGrZLGLse4Enw",
+    "tab": "מועדים",
+    "promote_column": "מצב קידום",
+    "note": "לקדם = בתוך חלון הקידום; מקומות אחרונים = עדיפות עליונה; עוד לא / לא לקדם / יצא = לא מקדמים"
   }
 }
