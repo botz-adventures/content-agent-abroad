@@ -191,6 +191,14 @@ def slide_end(s, base, i, n):
 KINDS = {"cover": slide_cover, "photo": slide_photo, "end": slide_end}
 
 
+def reading_time(sl):
+    """Seconds a slide stays on screen: time to see the photo plus time to read its words."""
+    words = " ".join(str(sl.get(k, "")) for k in ("word", "kicker", "line", "title", "sub")) + " ".join(sl.get("lines", []))
+    n = len(words.split())
+    base = {"cover": 2.4, "end": 3.0}.get(sl["kind"], 1.5)
+    return round(base + 0.26 * n, 1)
+
+
 def set_format(tall):
     global W, H, TALL
     TALL = tall
@@ -212,13 +220,11 @@ def render(spec_path):
     story_dir.mkdir(parents=True, exist_ok=True)
     for k, idx in enumerate(spec.get("stories", [1, 2, len(spec["slides"])]), start=1):
         Image.open(tall[idx - 1]).save(story_dir / f"story_{k}.jpg", quality=92)
-    durs = spec.get("reel_durations")
-    if durs is None:
-        durs = [2.0, 1.6] + [1.0] * (len(tall) - 3) + [2.6]
+    durs = spec.get("reel_durations") or [reading_time(sl) for sl in spec["slides"]]
     reel = {"out": str(root / "reel.mp4"),
             "clips": [{"type": "photo", "src": str(p), "dur": d, "zoom": "in" if k % 2 == 0 else "out",
                        "amount": 0.06} for k, (p, d) in enumerate(zip(tall, durs))],
-            "overlays": []}
+            "overlays": [], "crossfade": spec.get("crossfade", 0.6)}
     (root / "reel.json").write_text(json.dumps(reel, ensure_ascii=False, indent=2), encoding="utf-8")
     sys.path.insert(0, str(Path(__file__).parent))
     import render_reel

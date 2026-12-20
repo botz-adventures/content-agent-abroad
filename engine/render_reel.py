@@ -117,8 +117,23 @@ def render(spec_path: str) -> Path:
     try:
         segs = [render_clip(c, base, i, work) for i, c in enumerate(spec["clips"])]
         total = sum(c["dur"] if c["type"] == "photo" else c["end"] - c["start"] for c in spec["clips"])
-        (work / "list.txt").write_text("".join(f"file '{s}'\n" for s in segs))
-        run(["-f", "concat", "-safe", "0", "-i", str(work / "list.txt"), "-c", "copy", str(work / "base.mp4")])
+        xf = spec.get("crossfade", 0)
+        if xf and len(segs) > 1:
+            # soft dissolve between clips; each transition shortens the total by xf
+            durs = [c["dur"] if c["type"] == "photo" else c["end"] - c["start"] for c in spec["clips"]]
+            ins, chain, last, t = [], [], "0:v", 0.0
+            for s_ in segs:
+                ins += ["-i", str(s_)]
+            for k in range(1, len(segs)):
+                t += durs[k - 1] - xf
+                lab = f"x{k}"
+                chain.append(f"[{last}][{k}:v]xfade=transition=fade:duration={xf}:offset={t:.3f}[{lab}]")
+                last = lab
+            total = sum(durs) - xf * (len(segs) - 1)
+            run([*ins, "-filter_complex", ";".join(chain), "-map", f"[{last}]", *ENC, str(work / "base.mp4")])
+        else:
+            (work / "list.txt").write_text("".join(f"file '{s}'\n" for s in segs))
+            run(["-f", "concat", "-safe", "0", "-i", str(work / "list.txt"), "-c", "copy", str(work / "base.mp4")])
 
         inputs, chains, warnings = ["-i", str(work / "base.mp4")], [], []
         last = "0:v"
