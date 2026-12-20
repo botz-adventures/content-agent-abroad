@@ -109,13 +109,13 @@ def scrim(img, box, strength=170):
     return Image.alpha_composite(img, over)
 
 
-def grade(img):
+def grade(img, grain=6.5):
     a = np.asarray(img.convert("RGB")).astype(np.float32)
     a[..., 0] *= 1.04
     a[..., 2] *= 0.95
     a = (a - 128) * 1.06 + 128
     rng = np.random.default_rng(7)
-    a += rng.normal(0, 6.5, a.shape[:2])[..., None]
+    a += rng.normal(0, grain, a.shape[:2])[..., None]
     return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).convert("RGBA")
 
 
@@ -217,7 +217,7 @@ def slide_end(s, base, i, n):
         img = img.filter(ImageFilter.GaussianBlur(3))
         img = Image.alpha_composite(img, Image.new("RGBA", (W, H), (15, 12, 10, 165)))
     else:
-        img = grade(Image.new("RGB", (W, H), tuple(s.get("bg", (28, 36, 32)))))
+        img = grade(Image.new("RGB", (W, H), tuple(s.get("bg", (28, 36, 32)))), grain=0)
     d = ImageDraw.Draw(img)
     L = logo("white", 330)
     top = 230 + dy()
@@ -313,7 +313,7 @@ def stat_row(d, stats, y, right):
 
 
 def slide_map(s, base, i, n):
-    img = grade(Image.new("RGB", (W, H), tuple(s.get("bg", (28, 36, 32)))))
+    img = grade(Image.new("RGB", (W, H), tuple(s.get("bg", (28, 36, 32)))), grain=0)
     top = 150 + dy()
     d = ImageDraw.Draw(img)
     draw(d, (rx(), top), s["kicker"], SERIF(40, 500), WHITE, anchor="ra")
