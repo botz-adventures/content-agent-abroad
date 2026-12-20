@@ -48,5 +48,17 @@
     "tab": "מועדים",
     "promote_column": "מצב קידום",
     "note": "לקדם = בתוך חלון הקידום; מקומות אחרונים = עדיפות עליונה; עוד לא / לא לקדם / יצא = לא מקדמים"
+  },
+  "canva_templates": {
+    "photo_post": "DAHeQg_G30U",
+    "carousel_cover": "DAHeQmNa1aQ",
+    "tip_post": "DAHeQvgDhQM",
+    "last_spots": "DAHeQjNa3cM",
+    "story": "DAHeQms6Wcc",
+    "end_card": "DAHeQiDuEco"
+  },
+  "canva_photo_import": {
+    "drive_folder_id": "1BRU0jmVBfe7Y-2b0QnDDBrrbXOQsXe4h",
+    "how": "מעלים תמונה מוקטנת לתיקייה, משתפים בקישור צפייה, ומייבאים לקאנבה מהכתובת https://drive.usercontent.google.com/download?id=<ID>&export=download"
   }
 }
