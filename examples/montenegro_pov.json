@@ -1,0 +1,70 @@
+{
+ "_note": "קונספט POV – מונטנגרו טיול משפחות אקטיבי (22–26.4.27, פסח). תמונות מטיול סוכות 2026, בלי פנים: נוף, גבות, מרחק, או חיתוך לרגליים. עובדות מעמוד הטיול באתר: אומגה מעל קניון הטארה ושייט באגם סקדר ביום 3 (פארק חבלים אופציונלי), קוטור ושייט לגבירתנו של הסלעים ביום 4.",
+ "out": "../out/montenegro_pov",
+ "stories": [
+  1,
+  2,
+  5
+ ],
+ "slides": [
+  {
+   "kind": "cover",
+   "src": "media/montenegro_src/tara_bridge.jpg",
+   "focus": [
+    0.45,
+    0.5
+   ],
+   "word": "POV",
+   "size": 420,
+   "y": 250,
+   "kicker": "לקחת את הילדים לחופש",
+   "kicker_y": 210,
+   "line": "ואף אחד לא שאל על הוויי־פיי",
+   "swipe": true
+  },
+  {
+   "kind": "photo",
+   "src": "media/montenegro_src/ropes_feet.jpg",
+   "focus": [
+    0.42,
+    0.5
+   ],
+   "title": "הם על החבלים",
+   "sub": "אתה רק מצלם"
+  },
+  {
+   "kind": "photo",
+   "src": "media/montenegro_src/skadar.jpg",
+   "focus": [
+    0.6,
+    0.5
+   ],
+   "title": "צהריים באגם סקדר",
+   "sub": "שייט בין שדות של עלי מים"
+  },
+  {
+   "kind": "photo",
+   "src": "media/montenegro_src/kotor_boat.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "title": "ערב במפרץ קוטור",
+   "sub": "בסירה אל האי הקטן באמצע המפרץ"
+  },
+  {
+   "kind": "end",
+   "src": "media/montenegro_src/kotor_walls.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "title": "מונטנגרו",
+   "lines": [
+    "טיול משפחות אקטיבי · הדרכה ישראלית",
+    "יציאה בפסח 2027"
+   ],
+   "cta": "כל הפרטים בקישור בתגובה הראשונה"
+  }
+ ]
+}
