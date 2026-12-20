@@ -41,7 +41,14 @@
   },
   "make": {
     "publish_reel_scenario": 10271230,
-    "first_comment_scenario": 10294038
+    "first_comment_scenario": 10294038,
+    "carousel_scenario_id": 10382013,
+    "queue_scenario_id": 10382073,
+    "queue_data_store_id": 223967,
+    "queue_data_structure_id": 677567,
+    "queue_flow": "approved item -> data store (status=approved, publish_at UTC) -> queue scenario every 15 min -> publishing -> published/error",
+    "publish_drive_folder_id": "1WJ_CAhMjaLFrSLoj8kMeVKqA-j3o0HJF",
+    "drive_upload_limit_mb": 7
   },
   "status_sheet": {
     "spreadsheet_id": "1q8PxVP9wQ8AMOwvuZKKBzIca8QNWFtxGrZLGLse4Enw",
