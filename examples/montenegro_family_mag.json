@@ -1,0 +1,115 @@
+{
+ "_note": "מונטנגרו משפחות, רילס POV בשפת המגזין (גרסה 3). תמונות מהגלריה של רומן, סוכות 2025, באישור לפנים. מקומות בכיתוב רק מהתוכנית באתר: הטארה, לובצ'ן, סקדר.",
+ "out": "../out/montenegro_family_mag",
+ "stories": [
+  1,
+  3,
+  8
+ ],
+ "reel": {
+  "out": "../out/montenegro_family_mag/reel.mp4",
+  "crossfade": 0.4,
+  "zoom": 0.05,
+  "durations": [
+   3.6,
+   2.8,
+   2.6,
+   2.8,
+   2.6,
+   2.6,
+   2.8,
+   4.4
+  ]
+ },
+ "slides": [
+  {
+   "kind": "cover",
+   "src": "media/montenegro_fam/tara.jpg",
+   "focus": [
+    0.5,
+    0.55
+   ],
+   "word": "POV",
+   "size": 400,
+   "y": 330,
+   "kicker": "לקחת את הילדים לחופש",
+   "kicker_y": 280,
+   "line": "בלי מסכים. עם הרבה הרים.",
+   "swipe": true
+  },
+  {
+   "kind": "photo",
+   "src": "media/montenegro_fam/berries.jpg",
+   "focus": [
+    0.45,
+    0.4
+   ],
+   "title": "אוכמניות ישר מהשיח",
+   "sub": "הפסקה באמצע השביל"
+  },
+  {
+   "kind": "photo",
+   "src": "media/montenegro_fam/coaster.jpg",
+   "focus": [
+    0.5,
+    0.4
+   ],
+   "title": "רכבת הרים בלובצ'ן",
+   "sub": "הצעקות כלולות"
+  },
+  {
+   "kind": "photo",
+   "src": "media/montenegro_fam/skadar.jpg",
+   "focus": [
+    0.5,
+    0.45
+   ],
+   "title": "שייט באגם סקדר",
+   "sub": "כל המשפחה על הסיפון"
+  },
+  {
+   "kind": "photo",
+   "src": "media/montenegro_fam/path.jpg",
+   "focus": [
+    0.5,
+    0.45
+   ],
+   "title": "כולם ביחד בשביל",
+   "sub": "כן, גם המתבגרים"
+  },
+  {
+   "kind": "photo",
+   "src": "media/montenegro_fam/rain.jpg",
+   "focus": [
+    0.5,
+    0.35
+   ],
+   "title": "גשם? ממשיכים.",
+   "sub": "מעיל, וחוזרים לשביל"
+  },
+  {
+   "kind": "photo",
+   "src": "media/montenegro_fam/view.jpg",
+   "focus": [
+    0.5,
+    0.45
+   ],
+   "title": "ואף אחד לא שאל",
+   "sub": "על הוויי־פיי"
+  },
+  {
+   "kind": "end",
+   "src": "media/montenegro_fam/alley.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "title": "מונטנגרו",
+   "lines": [
+    "טיול משפחות אקטיבי · הדרכה ישראלית",
+    "יציאה בפסח 2027"
+   ],
+   "cta": "כל הפרטים בקישור בתגובה הראשונה"
+  }
+ ]
+}

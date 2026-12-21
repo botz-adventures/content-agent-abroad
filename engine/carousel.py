@@ -227,6 +227,8 @@ def slide_cover(s, base, i, n, behind=True):
 def slide_photo(s, base, i, n):
     img = grade(cover_crop(Image.open(base / s["src"]), s.get("focus", (0.5, 0.5)), s.get("zoom", 1.0)))
     img = shade(img, 0.0, 0.75)
+    base_y = 1542 if TALL else H
+    img = scrim(img, (W - 760, base_y - 270, W, base_y - 60), s.get("scrim", 150))
     d = ImageDraw.Draw(img)
     caption(d, s["title"], s.get("sub", ""))
     counter(d, i, n)

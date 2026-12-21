@@ -3,11 +3,12 @@
 זה מנוע ההפקה של סוכן התוכן של בוץ הרפתקאות (טיולי חו"ל). האפיון המלא: https://claude.ai/artifact/CKjA9gW8hQKVB4RTwxXRTA
 
 ## עבודה
-- רילס חדש = קובץ JSON חדש ב-`examples/` או ב-`briefs/`, מורץ דרך `engine/render_reel.py`. לא כותבים פקודת ffmpeg ידנית מאפס.
+- רילס חדש = קובץ JSON חדש ב-`examples/` או ב-`briefs/`, מורץ דרך `engine/carousel.py` (קרוסלה, סטורי) ו-`engine/mag_reel.py` (רילס). לא כותבים פקודת ffmpeg ידנית מאפס.
 - לפני קידוד מלא בודקים 3–4 פריימים (`ffmpeg -ss T -i out.mp4 -frames:v 1`).
 - כל אזהרת אזור בטוח מתקנים לפני שמגישים.
 - טקסט בעברית: בלי get_display או bidi, כי Pillow עם raqm מטפל בכיוון.
-- שכבה או סגנון חדש מוסיפים כפונקציה ב-`engine/overlays.py`, ורושמים אותה ב-BUILDERS.
+- כל עיצוב נבדק מול `DESIGN.md` (אפיון העיצוב המחייב). סוג שקף חדש מוסיפים ל-KINDS ב-`engine/carousel.py`.
+- מוזיקה לרילס: רק מתיקיית Drive "בוץ – מוזיקה לרילס" (ספריות חינמיות ברישיון מסחרי), דרך `reel.music` בקובץ ה-JSON.
 
 ## תוכן
 - עובדות (הדרכה, יעדים, תאריכים, מה כלול) נלקחות רק מהאתר או מגיליון הסטטוס (`status_sheet` ב-brand.json).
