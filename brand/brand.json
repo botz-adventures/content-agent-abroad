@@ -48,7 +48,8 @@
     "queue_data_structure_id": 677567,
     "queue_flow": "approved item -> data store (status=approved, publish_at UTC) -> queue scenario every 15 min -> publishing -> published/error",
     "publish_drive_folder_id": "1WJ_CAhMjaLFrSLoj8kMeVKqA-j3o0HJF",
-    "drive_upload_limit_mb": 7
+    "drive_upload_limit_mb": 7,
+    "calendar_sheet_id": "1jG9w9yBtF-qptLw1c-Vybbh5KDahv3vVxAgzlenzztw"
   },
   "status_sheet": {
     "spreadsheet_id": "1q8PxVP9wQ8AMOwvuZKKBzIca8QNWFtxGrZLGLse4Enw",
