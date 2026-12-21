@@ -1,0 +1,26 @@
+{
+  "_note": "רילס מונטנגרו משפחות, גרסה 2: תמונות אמיתיות מהגלריה של רומן (סוכות 2025, באישור לפנים). מקומות בכיתוב רק אם הם בתוכנית באתר: קניון הטארה, רכבת ההרים בלובצ'ן, אגם סקדר.",
+  "out": "../out/montenegro_family_reel.mp4",
+  "crossfade": 0.35,
+  "clips": [
+    {"type": "photo", "src": "media/montenegro_fam/tara.jpg", "dur": 2.6, "zoom": "in", "amount": 0.08, "focus_y": 0.5},
+    {"type": "photo", "src": "media/montenegro_fam/berries.jpg", "dur": 2.2, "zoom": "out", "focus_y": 0.4},
+    {"type": "photo", "src": "media/montenegro_fam/coaster.jpg", "dur": 2.2, "zoom": "in", "focus_y": 0.45},
+    {"type": "photo", "src": "media/montenegro_fam/skadar.jpg", "dur": 2.2, "zoom": "out", "focus_y": 0.5},
+    {"type": "photo", "src": "media/montenegro_fam/path.jpg", "dur": 2.2, "zoom": "in", "focus_y": 0.5},
+    {"type": "photo", "src": "media/montenegro_fam/rain.jpg", "dur": 2.2, "zoom": "out", "focus_y": 0.4},
+    {"type": "photo", "src": "media/montenegro_fam/view.jpg", "dur": 2.6, "zoom": "in", "focus_y": 0.45},
+    {"type": "photo", "src": "media/montenegro_fam/alley.jpg", "dur": 3.4, "zoom": "out", "focus_y": 0.5}
+  ],
+  "overlays": [
+    {"kind": "headline", "lines": [{"text": "POV:", "accent": true, "size": 110}, {"text": "לקחת את הילדים"}, {"text": "לחופש בלי מסכים"}], "start": 0.1, "end": 2.4, "y": 230, "anim": "slide"},
+    {"kind": "label", "text": "אוכמניות ישר מהשיח", "start": 2.5, "end": 4.4, "y": 1180, "anim": "slide"},
+    {"kind": "label", "text": "רכבת הרים בלובצ'ן", "start": 4.4, "end": 6.3, "y": 1180, "anim": "slide"},
+    {"kind": "label", "text": "שייט באגם סקדר", "start": 6.3, "end": 8.2, "y": 1180, "anim": "slide"},
+    {"kind": "label", "text": "כולם ביחד בשביל", "start": 8.2, "end": 10.1, "y": 1180, "anim": "slide"},
+    {"kind": "label", "text": "גשם? ממשיכים.", "start": 10.1, "end": 12.0, "y": 1180, "anim": "slide"},
+    {"kind": "label", "text": "ואף אחד לא שאל על הוויי־פיי", "accent": true, "start": 12.0, "end": 14.4, "y": 1180, "anim": "slide"},
+    {"kind": "emoji", "char": "😄", "size": 180, "start": 12.3, "end": 14.4, "x": 110, "y": 1000, "anim": "drop"},
+    {"kind": "endcard", "title": "מונטנגרו", "subtitle": "טיול משפחות · פסח 2027", "start": 14.7, "y": 250, "anim": "rise"}
+  ]
+}
