@@ -81,5 +81,12 @@
     "תמונות - מחלקת חול": "1BgsTpQp_XZmxidujoQEX1brJLT_d0SdO",
     "תמונות לעבודה": "1McO28geX91pJx0a9IP4yMGy8-Dt_CxuV",
     "מונטנגרו משפחות גלריה (עם פנים מאושרות)": "1IPG-76t2fpJBad42-FpjPj5NDvfoR-2j"
-  }
+  },
+  "faces_ok_folders": [
+    {
+      "id": "1IPG-76t2fpJBad42-FpjPj5NDvfoR-2j",
+      "name": "מונטנגרו משפחות",
+      "approved": "2026-12-27 רומן"
+    }
+  ]
 }
