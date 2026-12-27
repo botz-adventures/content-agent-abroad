@@ -55,7 +55,9 @@
     "spreadsheet_id": "1q8PxVP9wQ8AMOwvuZKKBzIca8QNWFtxGrZLGLse4Enw",
     "tab": "מועדים",
     "promote_column": "מצב קידום",
-    "note": "לקדם = בתוך חלון הקידום; מקומות אחרונים = עדיפות עליונה; עוד לא / לא לקדם / יצא = לא מקדמים"
+    "note": "לקדם = בתוך חלון הקידום; מקומות אחרונים = עדיפות עליונה; עוד לא / לא לקדם / יצא = לא מקדמים",
+    "matrix_tab": "מטריצת תוכן",
+    "alerts_tab": "התראות הצלבה"
   },
   "canva_templates": {
     "photo_post": "DAHeQg_G30U",
@@ -68,5 +70,16 @@
   "canva_photo_import": {
     "drive_folder_id": "1BRU0jmVBfe7Y-2b0QnDDBrrbXOQsXe4h",
     "how": "מעלים תמונה מוקטנת לתיקייה, משתפים בקישור צפייה, ומייבאים לקאנבה מהכתובת https://drive.usercontent.google.com/download?id=<ID>&export=download"
+  },
+  "aviation_sheet": {
+    "spreadsheet_id": "1ZoVA-kUkLdQe-8a5RbxahoTUZIiki-qSwzCOHWdef3g",
+    "tab": "מאסטר",
+    "note": "יעד, arrival=יציאה, departure=חזרה, seats, סטטוס (הוזמן/לשלוח בקשה/לא להזמין), tour TYPE. לא מפרסמים מחירי טיסה."
+  },
+  "media_roots": {
+    "video בוץ הרפתקאות": "1SNR4h1abPxkFzHo1IM-yVo5xm8GIwuly",
+    "תמונות - מחלקת חול": "1BgsTpQp_XZmxidujoQEX1brJLT_d0SdO",
+    "תמונות לעבודה": "1McO28geX91pJx0a9IP4yMGy8-Dt_CxuV",
+    "מונטנגרו משפחות גלריה (עם פנים מאושרות)": "1IPG-76t2fpJBad42-FpjPj5NDvfoR-2j"
   }
 }
