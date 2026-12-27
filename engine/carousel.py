@@ -209,7 +209,7 @@ def slide_cover(s, base, i, n, behind=True):
     if s.get("kicker"):
         draw(d, (W / 2, s.get("kicker_y", 200) + dy()), s["kicker"], SERIF(40, 500), WHITE, anchor="ms")
     if s.get("line"):
-        draw(d, (W / 2, (1400 if TALL else H - 150)), s["line"], SANS(34, 500), WHITE, anchor="ms")
+        draw(d, (W / 2, s.get("line_y", 1400 if TALL else H - 150)), s["line"], SANS(34, 500), WHITE, anchor="ms")
     if s.get("swipe") and not TALL:
         draw(d, (W - 64, H - 70), "החליקו", SANS(28, 600), (255, 255, 255, 230), anchor="rs")
         tw = text_size("החליקו", SANS(28, 600))[0]

@@ -1,0 +1,120 @@
+{
+ "_note": "מונטנגרו משפחות, רילס POV בשפת המגזין (גרסה 4, 27.12.26). משוב רומן: \"רוצה לראות ילדים ולא רגליים\". תמונות מגלריית סוכות 26; אפשרות א': ילדים שלמים, פנים מטושטשות (examples/media/montenegro_kids/*_raw.jpg → טשטוש). פארק החבלים אופציונלי באתר ולכן מסומן \"למי שרוצה\". מקומות בכיתוב רק מהתוכנית: מפרץ קוטור.",
+ "out": "../out/montenegro_kids_mag",
+ "stories": [
+  1,
+  3,
+  8
+ ],
+ "reel": {
+  "out": "../out/montenegro_kids_mag/reel.mp4",
+  "crossfade": 0.4,
+  "zoom": 0.05,
+  "durations": [
+   3.6,
+   2.8,
+   2.6,
+   2.8,
+   2.6,
+   2.6,
+   2.8,
+   4.4
+  ]
+ },
+ "slides": [
+  {
+   "kind": "cover",
+   "src": "media/montenegro_kids/boat.jpg",
+   "focus": [
+    0.5,
+    0.55
+   ],
+   "word": "POV",
+   "size": 400,
+   "y": 330,
+   "kicker": "לקחת את הילדים לחופש",
+   "kicker_y": 280,
+   "line": "בלי מסכים. עם הרבה הרים.",
+   "swipe": true,
+   "tall": {
+    "y": 60,
+    "kicker_y": 40,
+    "line_y": 1450
+   }
+  },
+  {
+   "kind": "photo",
+   "src": "media/montenegro_kids/ropes.jpg",
+   "focus": [
+    0.36,
+    0.45
+   ],
+   "title": "הם על החבלים",
+   "sub": "פארק חבלים, למי שרוצה"
+  },
+  {
+   "kind": "photo",
+   "src": "media/montenegro_kids/bikes.jpg",
+   "focus": [
+    0.62,
+    0.5
+   ],
+   "title": "הם בתנועה כל היום",
+   "sub": "אתה רק מנסה להדביק"
+  },
+  {
+   "kind": "photo",
+   "src": "media/montenegro_kids/tree.jpg",
+   "focus": [
+    0.58,
+    0.45
+   ],
+   "title": "עולים על עצים",
+   "sub": "במקום על מסכים"
+  },
+  {
+   "kind": "photo",
+   "src": "media/montenegro_kids/baking.jpg",
+   "focus": [
+    0.55,
+    0.55
+   ],
+   "title": "מכינים קינוח בעצמם",
+   "sub": "ואפילו מנקים אחר כך"
+  },
+  {
+   "kind": "photo",
+   "src": "media/montenegro_kids/pier.jpg",
+   "focus": [
+    0.52,
+    0.55
+   ],
+   "title": "רגליים במים במפרץ קוטור",
+   "sub": "אחרי יום שלם בחוץ"
+  },
+  {
+   "kind": "photo",
+   "src": "media/montenegro_kids/lake.jpg",
+   "focus": [
+    0.55,
+    0.5
+   ],
+   "title": "ואף אחד לא שאל",
+   "sub": "על הוויי־פיי"
+  },
+  {
+   "kind": "end",
+   "src": "media/montenegro_kids/ridge.jpg",
+   "focus": [
+    0.5,
+    0.6
+   ],
+   "title": "מונטנגרו",
+   "lines": [
+    "טיול משפחות אקטיבי · הדרכה ישראלית",
+    "יציאה בפסח 2027"
+   ],
+   "cta": "כל הפרטים בקישור בתגובה הראשונה"
+  }
+ ]
+}
