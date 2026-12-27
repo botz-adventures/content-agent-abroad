@@ -58,6 +58,7 @@ def draw(d, xy, s, f, fill, anchor="ra"):
 
 
 def cover_crop(img, focus=(0.5, 0.5), zoom=1.0):
+    img = ImageOps.exif_transpose(img)  # phone photos: honor EXIF rotation
     s = max(W / img.width, H / img.height) * zoom
     img = img.resize((round(img.width * s), round(img.height * s)), Image.LANCZOS)
     x = round((img.width - W) * focus[0])

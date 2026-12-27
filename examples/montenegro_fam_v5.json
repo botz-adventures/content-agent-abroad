@@ -1,0 +1,120 @@
+{
+ "_note": "מונטנגרו משפחות, רילס POV בשפת המגזין (גרסה 5, 27.12.26). משוב רומן: ילדים ולא רגליים; בלי טשטוש פנים. תמונות מתיקיית \"מונטנגרו משפחות\" (Drive 1IPG-76t2fpJBad42-FpjPj5NDvfoR-2j), רומן אישר לשתף פנים. בלי שמות מקומות בכיתוב.",
+ "out": "../out/montenegro_fam_v5",
+ "stories": [
+  1,
+  3,
+  8
+ ],
+ "reel": {
+  "out": "../out/montenegro_fam_v5/reel.mp4",
+  "crossfade": 0.4,
+  "zoom": 0.05,
+  "durations": [
+   3.6,
+   2.8,
+   2.6,
+   2.8,
+   2.6,
+   2.6,
+   2.8,
+   4.4
+  ]
+ },
+ "slides": [
+  {
+   "kind": "cover",
+   "src": "media/montenegro_fam25/beach.jpg",
+   "focus": [
+    0.53,
+    0.6
+   ],
+   "word": "POV",
+   "size": 400,
+   "y": 330,
+   "kicker": "לקחת את הילדים לחופש",
+   "kicker_y": 280,
+   "line": "בלי מסכים. עם הרבה ים והרים.",
+   "swipe": true,
+   "tall": {
+    "y": 120,
+    "kicker_y": 100,
+    "line_y": 1450
+   }
+  },
+  {
+   "kind": "photo",
+   "src": "media/montenegro_fam25/berries.jpg",
+   "focus": [
+    0.5,
+    0.4
+   ],
+   "title": "אוכמניות ישר מהשיח",
+   "sub": "הפסקה באמצע השביל"
+  },
+  {
+   "kind": "photo",
+   "src": "media/montenegro_fam25/forest.jpg",
+   "focus": [
+    0.5,
+    0.6
+   ],
+   "title": "כולם ביחד בשביל",
+   "sub": "כן, גם המתבגרים"
+  },
+  {
+   "kind": "photo",
+   "src": "media/montenegro_fam25/foglake.jpg",
+   "focus": [
+    0.42,
+    0.55
+   ],
+   "title": "ערפל? ממשיכים.",
+   "sub": "והאגם מחכה למטה"
+  },
+  {
+   "kind": "photo",
+   "src": "media/montenegro_fam25/log.jpg",
+   "focus": [
+    0.45,
+    0.55
+   ],
+   "title": "הפסקה מול האגם",
+   "sub": "בלי למהר לשום מקום"
+  },
+  {
+   "kind": "photo",
+   "src": "media/montenegro_fam25/lakewalk.jpg",
+   "focus": [
+    0.62,
+    0.5
+   ],
+   "title": "הוא כבר רץ קדימה",
+   "sub": "ואתה מנסה להדביק"
+  },
+  {
+   "kind": "photo",
+   "src": "media/montenegro_fam25/view.jpg",
+   "focus": [
+    0.42,
+    0.5
+   ],
+   "title": "ואף אחד לא שאל",
+   "sub": "על הוויי־פיי"
+  },
+  {
+   "kind": "end",
+   "src": "media/montenegro_fam25/valley.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "title": "מונטנגרו",
+   "lines": [
+    "טיול משפחות אקטיבי · הדרכה ישראלית",
+    "יציאה בפסח 2027"
+   ],
+   "cta": "כל הפרטים בקישור בתגובה הראשונה"
+  }
+ ]
+}
